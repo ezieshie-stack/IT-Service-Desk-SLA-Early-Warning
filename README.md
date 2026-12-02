@@ -52,6 +52,10 @@ had never been tested properly. The desk needed to know where misses really come
 alerts the team lead of the group holding it (about 65 a day across groups). Routing stays as it is, and the
 Critical/High targets get a separate review.
 
+![To-be process map](docs/process_map_tobe.png)
+
+As-is map and details: [docs/process_map.md](docs/process_map.md).
+
 ## Key decisions and why
 
 **One row per ticket, last status wins.** `made_sla` changes during a ticket's life for 9,114 tickets. Counting rows

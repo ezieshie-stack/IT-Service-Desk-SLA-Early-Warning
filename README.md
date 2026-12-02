@@ -6,7 +6,7 @@ picks out the riskiest tickets when they are logged.
 
 ![SLA Early Warning dashboard](docs/dashboard.png)
 
-**Dashboard:** [SLA Early Warning on Tableau Public](https://public.tableau.com/views/SLAEarlyWarningdraft/SLAEarlyWarning)
+**Dashboard:** [SLA Early Warning on Tableau Public](https://public.tableau.com/views/SLAEarlyWarning/SLAEarlyWarning)
 **Requirement for the fix:** [docs/escalation_requirement.md](docs/escalation_requirement.md)
 
 | SLA met | Where it fails | Not the cause | Early warning | Fix |

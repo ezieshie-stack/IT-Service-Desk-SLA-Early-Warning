@@ -1,11 +1,13 @@
 -- 01_tickets.sql
 -- Source: UCI "Incident management process enriched event log" (CC BY 4.0)
 -- One row per status change, not per ticket. '?' means missing.
+-- Paths are relative to the repository root: put the raw file at raw/incident_event_log.csv
+-- and run DuckDB from the repository root (see "To reproduce" in the README).
 
 -- 1. Shortcut to the raw file
 CREATE OR REPLACE VIEW events AS
 SELECT *
-FROM read_csv('C:/Users/ezies/projects/portfolio-showcase/public/SLA-rebuild/raw/incident_event_log.csv',
+FROM read_csv('raw/incident_event_log.csv',
               nullstr = '?');
 
 -- 2. Check: 141,712 rows, 24,918 tickets
@@ -76,7 +78,7 @@ FROM tickets;
 
 -- 6. Export the clean table for Tableau (one row per ticket)
 COPY tickets
-TO 'C:/Users/ezies/projects/portfolio-showcase/public/SLA-rebuild/data/tickets.csv'
+TO 'data/tickets.csv'
 (HEADER, DELIMITER ',');
 
 -- 7. Baseline: SLA % by priority

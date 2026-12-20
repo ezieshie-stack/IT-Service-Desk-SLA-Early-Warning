@@ -26,5 +26,5 @@ JOIN tickets t ON f.number = t.ticket_id
 WHERE f.row_num = 1;
 
 COPY ticket_at_open
-TO 'C:/Users/ezies/projects/portfolio-showcase/public/SLA-rebuild/data/ticket_at_open.csv'
+TO 'data/ticket_at_open.csv'
 (HEADER, DELIMITER ',');

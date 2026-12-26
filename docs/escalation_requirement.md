@@ -4,8 +4,9 @@
 - Baseline (May 2016): 7,508 tickets, 77.5% met SLA.
 - Tickets that take more than 3 days almost never meet SLA (12.8% met across all tickets). In May, 24.8% of
   tickets took more than 3 days.
-- Passing tickets between teams is a symptom, not the cause (fair test: -4 to +4 points), so this
-  requirement does not change routing.
+- Passing tickets between teams did not explain the misses in a fair test (tickets passed on early met SLA no
+  less often: 49.3% vs 40.3%). That weakens the hand-off idea without settling the cause, so this requirement
+  does not change routing.
 
 Most SLA misses come from a small group of tickets that run past 3 days, and today nobody is told about them
 until the target has already been missed. This requirement gives the service desk an early warning: it points
@@ -19,7 +20,9 @@ ticket crosses the 3-day mark.
 
 **Tier 2: day-2 check**
 - Any ticket still open 48 hours after it was logged sends an alert to the team lead of the group holding it
-  (about 65 a day across all groups, on top of the flagged tickets).
+  (about 55 a day across all groups, on top of the flagged tickets). The rule runs on SLA hours, but this
+  workload estimate counts elapsed hours from logging, because the data does not record paused time, so it is
+  if anything on the high side. Tickets with no resolve date are not counted as open.
 
 **What each role does**
 - **Senior owner (Tier 1):** reviews the flagged ticket within 1 working hour, confirms the right group has it,

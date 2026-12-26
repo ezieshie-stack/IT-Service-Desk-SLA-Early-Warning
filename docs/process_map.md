@@ -17,8 +17,9 @@ about a slow ticket until its target has already been missed.
 
 Changes from the as-is process (new steps in orange):
 1. **Flag at opening:** every new ticket is scored; the riskiest 10% (about 24 a day) go to a senior owner.
-2. **Day-2 check:** any ticket still open at 48 hours alerts the team lead of the group holding it (about 65 a day
+2. **Day-2 check:** any ticket still open at 48 hours alerts the team lead of the group holding it (about 55 a day
    not already flagged, spread across groups).
-3. **Routing is unchanged:** the fair test showed hand-offs are a symptom of hard tickets, not the cause.
+3. **Routing is unchanged:** in the fair test, tickets passed on early did no worse, which weakens the idea that
+   hand-offs cause the misses without settling the cause.
 
 Full rules and acceptance criteria: [escalation_requirement.md](escalation_requirement.md).

@@ -22,8 +22,32 @@ FROM events
 WHERE reassignment_count >= 1
 GROUP BY number;
 
--- 3. Fair test: only tickets still open 2 hours after being logged
--- Also checked at 1, 4 and 8 hours: the difference stays between -4 and +4 points.
+-- 3a. Check: when were the 1,556 tickets with no resolve date marked Resolved or Closed?
+-- Expect 1,552 in the same minute they were logged, so they were not open at 2 hours.
+WITH first_done AS (
+    SELECT
+        number                                            AS ticket_id,
+        MIN(strptime(sys_updated_at, '%d/%m/%Y %H:%M'))   AS first_done_at
+    FROM events
+    WHERE incident_state IN ('Resolved', 'Closed')
+    GROUP BY number
+)
+SELECT
+    CASE WHEN d.first_done_at <= t.opened_at                    THEN '1. Same minute as logged'
+         WHEN d.first_done_at <= t.opened_at + INTERVAL 2 HOUR  THEN '2. Within 2 hours'
+         WHEN d.first_done_at <= t.opened_at + INTERVAL 48 HOUR THEN '3. 2 to 48 hours'
+         ELSE                                                        '4. Over 48 hours' END AS marked_done,
+    COUNT(*)                                                    AS tickets
+FROM tickets t
+LEFT JOIN first_done d ON t.ticket_id = d.ticket_id
+WHERE t.resolved_at IS NULL
+GROUP BY marked_done
+ORDER BY marked_done;
+
+-- 3b. Fair test: only tickets still open 2 hours after being logged
+-- Tickets with no resolve date are left out (see 3a). Expect 49.3% vs 40.3%.
+-- With them counted as still open, the second group reads 46.8%.
+-- Also checked at 1, 4 and 8 hours: passed-on tickets are 5 to 9 points higher each time.
 SELECT
     CASE WHEN f.first_handoff_at <= t.opened_at + INTERVAL 2 HOUR
          THEN 'Passed on in first 2 hours'
@@ -32,8 +56,7 @@ SELECT
     ROUND(100.0 * AVG(t.made_sla), 1)                AS sla_pct
 FROM tickets t
 LEFT JOIN first_handoff f ON t.ticket_id = f.ticket_id
-WHERE t.resolved_at IS NULL
-   OR t.resolved_at > t.opened_at + INTERVAL 2 HOUR
+WHERE t.resolved_at > t.opened_at + INTERVAL 2 HOUR
 GROUP BY test_group;
 
 -- 4. SLA % by how long the ticket took to fix

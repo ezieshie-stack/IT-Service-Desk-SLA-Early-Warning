@@ -1,6 +1,8 @@
+-- 06_recheck_apr_may.sql
 -- Re-check the main findings on April-May 2016 only (after the SLA jump)
+-- Needs the tickets and first_handoff tables from 01_tickets.sql and 02_root_cause.sql.
 
--- 1. Fair test: hand-offs in the first 2 hours
+-- 1. Fair test: hand-offs in the first 2 hours (tickets with no resolve date left out, as in 02)
 SELECT
     CASE WHEN f.first_handoff_at <= t.opened_at + INTERVAL 2 HOUR
          THEN 'Passed on in first 2 hours'
@@ -10,7 +12,7 @@ SELECT
 FROM tickets t
 LEFT JOIN first_handoff f ON t.ticket_id = f.ticket_id
 WHERE t.opened_at >= '2016-04-01' AND t.opened_at < '2016-06-01'
-  AND (t.resolved_at IS NULL OR t.resolved_at > t.opened_at + INTERVAL 2 HOUR)
+  AND t.resolved_at > t.opened_at + INTERVAL 2 HOUR
 GROUP BY test_group;
 
 -- 2. SLA % by time to fix

@@ -49,6 +49,7 @@
 3. Names, groups and categories are anonymised, so findings name "Group 70", not real teams.
 4. Although tickets run from February 2016 to February 2017, 98.1% were opened in March-May 2016. SLA jumped from
    39.9% in March to 76.7% in April and 77.5% in May, for a reason the data does not show. Main findings were
-   re-checked on April-May only (`sql/04_recheck_apr_may.sql`) and hold.
-5. The 1,556 tickets with no resolve date met SLA 88.1% of the time with almost no hand-offs, so they look like
-   tickets closed without a fix rather than tickets still open.
+   re-checked on April-May only (`sql/06_recheck_apr_may.sql`) and hold.
+5. The 1,556 tickets with no resolve date met SLA 88.1% of the time with almost no hand-offs. 1,552 of them were
+   marked Resolved in the same minute they were logged (`sql/02_root_cause.sql`, step 3a), so they are not treated
+   as open tickets: they are left out of the fair test and of the 48-hour workload count.

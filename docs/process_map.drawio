@@ -168,7 +168,7 @@
         <mxCell id="be7" edge="1" parent="1" source="bWork" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="bOpen48">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="be8" edge="1" parent="1" source="bOpen48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontColor=#d79b00;fontStyle=1;labelBackgroundColor=#ffffff;" target="bLead" value="Yes: about 65 a day&lt;br&gt;not already flagged">
+        <mxCell id="be8" edge="1" parent="1" source="bOpen48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;fontColor=#d79b00;fontStyle=1;labelBackgroundColor=#ffffff;" target="bLead" value="Yes: about 55 a day&lt;br&gt;not already flagged">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="be9" edge="1" parent="1" source="bLead" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" target="bWork">
@@ -188,7 +188,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="bNote" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" value="&lt;b&gt;What changes:&lt;/b&gt; (1) every new ticket is scored at logging and the riskiest 10% go to a senior owner; (2) any ticket still open at 48 hours alerts the team lead of the group holding it; (3) routing between groups stays as it is, because the fair test showed hand-offs are a symptom, not the cause.&lt;br&gt;&lt;b&gt;Expected effect (May 2016 data):&lt;/b&gt; about +1 to +2 SLA points if 25-50% of the 393 slow flagged tickets are fixed within 3 days (upper estimate)." vertex="1">
+        <mxCell id="bNote" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" value="&lt;b&gt;What changes:&lt;/b&gt; (1) every new ticket is scored at logging and the riskiest 10% go to a senior owner; (2) any ticket still open at 48 hours alerts the team lead of the group holding it; (3) routing between groups stays as it is, because in the fair test tickets passed on early did no worse (this weakens the hand-off idea; it does not settle the cause).&lt;br&gt;&lt;b&gt;Expected effect (May 2016 data):&lt;/b&gt; about +1 to +2 SLA points if 25-50% of the 393 slow flagged tickets are fixed within 3 days (upper estimate)." vertex="1">
           <mxGeometry height="70" width="1500" x="40" y="655" as="geometry" />
         </mxCell>
       </root>
